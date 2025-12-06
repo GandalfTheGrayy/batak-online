@@ -1,0 +1,503 @@
+/* Game Board Container */
+.game-board {
+    height: 100vh;
+    width: 100vw;
+    background: radial-gradient(circle at center, #1b2735 0%, #090a0f 100%);
+    display: grid;
+    grid-template-rows: 120px 1fr 180px;
+    /* Top Player, Table, My Hand */
+    grid-template-columns: 200px 1fr 200px;
+    /* Left Player, Table, Right Player */
+    position: relative;
+    overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #fff;
+}
+
+/* Table Surface (Center) */
+.table-area {
+    grid-area: 2 / 2 / 3 / 3;
+    background: radial-gradient(circle, #2e8b57 0%, #1e5635 80%);
+    /* Classic green felt look */
+    border-radius: 100px;
+    /* Rounded rectangle/oval table shape */
+    border: 15px solid #3e2723;
+    /* Wood border */
+    box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.8), 0 20px 50px rgba(0, 0, 0, 0.5);
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px;
+}
+
+/* Player Areas */
+.opponent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+.opponent.top {
+    grid-area: 1 / 2 / 2 / 3;
+    flex-direction: row;
+    gap: 15px;
+}
+
+.opponent.left {
+    grid-area: 2 / 1 / 3 / 2;
+}
+
+.opponent.right {
+    grid-area: 2 / 3 / 3 / 4;
+}
+
+/* Avatar Styling */
+.avatar {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #ffd700, #ff8c00);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #333;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+    border: 3px solid #fff;
+}
+
+.player-info {
+    background: rgba(0, 0, 0, 0.6);
+    padding: 5px 15px;
+    border-radius: 20px;
+    margin-top: 10px;
+    text-align: center;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.opponent.top .player-info {
+    margin-top: 0;
+}
+
+/* My Hand Area */
+.my-hand {
+    grid-area: 3 / 1 / 4 / 4;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding-bottom: 20px;
+    perspective: 1000px;
+    z-index: 20;
+}
+
+.hand-card {
+    margin: 0 -35px;
+    /* Overlap cards */
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.hand-card:hover {
+    transform: translateY(-40px) scale(1.1);
+    z-index: 100 !important;
+}
+
+/* Active Turn Highlight */
+.active-turn .hand-card {
+    cursor: pointer;
+}
+
+.active-player-highlight {
+    box-shadow: 0 0 25px #00ff00, 0 0 10px #00ff00 inset;
+    border-color: #00ff00;
+}
+
+/* Played Cards on Table */
+.played-card {
+    position: absolute;
+    /* We will use specific classes or inline styles for positioning based on who played it */
+    transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Positions for played cards on the table */
+.played-card.p-bottom {
+    bottom: 20%;
+    left: 50%;
+    transform: translate(-50%, 0);
+}
+
+.played-card.p-top {
+    top: 20%;
+    left: 50%;
+    transform: translate(-50%, 0);
+}
+
+.played-card.p-left {
+    left: 15%;
+    top: 50%;
+    transform: translate(0, -50%) rotate(90deg);
+}
+
+.played-card.p-right {
+    right: 15%;
+    top: 50%;
+    transform: translate(0, -50%) rotate(-90deg);
+}
+
+
+/* Modals (Bidding & Trump) */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.3);
+    /* Transparent enough to see cards */
+    backdrop-filter: blur(2px);
+    /* Slight blur but readable */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.modal-content {
+    background: linear-gradient(145deg, #2c3e50, #1a252f);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    color: white;
+    min-width: 400px;
+}
+
+.modal-content h3 {
+    margin-bottom: 30px;
+    font-size: 2rem;
+    font-weight: 300;
+    letter-spacing: 2px;
+}
+
+.bid-options,
+.trump-options {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.bid-btn,
+.trump-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: none;
+    background: #34495e;
+    color: white;
+    font-size: 1.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.bid-btn:hover,
+.trump-btn:hover {
+    background: #3498db;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(52, 152, 219, 0.4);
+}
+
+.bid-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.bid-btn.pass {
+    background: #e74c3c;
+    width: auto;
+    padding: 0 30px;
+    border-radius: 30px;
+}
+
+.bid-btn.pass:hover {
+    background: #c0392b;
+    box-shadow: 0 10px 20px rgba(231, 76, 60, 0.4);
+}
+
+/* Trump Indicator */
+.trump-indicator {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: #ffd700;
+}
+
+.trump-indicator span {
+    font-size: 0.8rem;
+    color: #aaa;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Game Info HUD */
+.game-hud {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.6);
+    padding: 10px 20px;
+    border-radius: 12px;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    align-items: center;
+    z-index: 10;
+}
+
+.hud-row {
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+/* Player Tricks Badge */
+.player-tricks {
+    position: absolute;
+    bottom: -5px;
+    right: -5px;
+    background: #FFD700;
+    color: #000;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 0.8rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+
+/* ... existing styles ... */
+
+.bid-badge {
+    background: #ff4757;
+    color: white;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    margin-left: 5px;
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS (Max-Width: 768px)
+   ========================================= */
+@media (max-width: 768px) {
+    .game-board {
+        /* Switch to 3-row layout: Opponents, Table, Hand */
+        grid-template-rows: auto 1fr 140px;
+        grid-template-columns: 1fr 1fr 1fr;
+        padding: 5px;
+        gap: 5px;
+    }
+
+    /* Opponents Layout: All at top */
+    .opponent.left {
+        grid-area: 1 / 1 / 2 / 2;
+        flex-direction: column;
+    }
+
+    .opponent.top {
+        grid-area: 1 / 2 / 2 / 3;
+        flex-direction: column;
+        /* Stack avatar/info vertical to save width */
+    }
+
+    .opponent.right {
+        grid-area: 1 / 3 / 2 / 4;
+        flex-direction: column;
+    }
+
+    .opponent {
+        scale: 0.8;
+        /* Shrink opponents slightly */
+    }
+
+    /* Avatar adjustments for tight spaces */
+    .avatar {
+        width: 45px;
+        height: 45px;
+        font-size: 1rem;
+    }
+
+    .player-info {
+        padding: 2px 5px;
+        font-size: 0.8rem;
+    }
+
+    /* Table Surface */
+    .table-area {
+        grid-area: 2 / 1 / 3 / 4;
+        /* Span full width */
+        margin: 5px;
+        border-width: 8px;
+        /* Thinner border */
+        box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8);
+    }
+
+    /* Adjust Played Card Positions for Mobile Table */
+    /* Center them more since the table is smaller */
+    .played-card.p-top {
+        top: 15%;
+    }
+
+    .played-card.p-bottom {
+        bottom: 15%;
+    }
+
+    .played-card.p-left {
+        left: 10%;
+    }
+
+    .played-card.p-right {
+        right: 10%;
+    }
+
+    /* Card sizing on table */
+    .table-card {
+        width: 70px;
+        height: 100px;
+    }
+
+    /* My Hand Area */
+    .my-hand {
+        grid-area: 3 / 1 / 4 / 4;
+        padding-bottom: 10px;
+        align-items: flex-end;
+    }
+
+    .hand-card {
+        width: 80px;
+        height: 115px;
+        /* Smaller cards */
+        margin: 0 -25px;
+        /* Tighter overlap */
+    }
+
+    .hand-card:hover {
+        transform: translateY(-20px) scale(1.1);
+    }
+
+    .trick-box {
+        font-size: 0.7rem;
+        padding: 1px 4px;
+    }
+
+    .game-hud {
+        top: 55px;
+        /* Move below opponents */
+        padding: 5px 10px;
+    }
+
+    .hud-row {
+        font-size: 0.8rem;
+    }
+
+    .trump-indicator {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+        top: 10px;
+        right: 10px;
+    }
+
+    /* Error Modal Mobile */
+    .error-modal {
+        width: 90%;
+        padding: 15px;
+        font-size: 0.9rem;
+    }
+
+    @keyframes blink {
+        0% {
+            transform: translate(-50%, -50%) scale(1);
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+            border-color: rgba(255, 0, 0, 0.5);
+        }
+
+        50% {
+            transform: translate(-50%, -50%) scale(1.05);
+            box-shadow: 0 0 40px rgba(255, 0, 0, 0.8);
+            border-color: red;
+        }
+
+        100% {
+            transform: translate(-50%, -50%) scale(1);
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+            border-color: rgba(255, 0, 0, 0.5);
+        }
+    }
+
+    .error-modal {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: rgba(0, 0, 0, 0.9);
+        padding: 30px;
+        border-radius: 15px;
+        border: 3px solid #ff4757;
+        color: #ff4757;
+        z-index: 3000;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+        box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+        animation: blink 0.8s infinite ease-in-out;
+        min-width: 300px;
+        text-align: center;
+    }
+
+    .error-icon {
+        font-size: 3rem;
+    }
+
+    .error-text {
+        font-size: 1.2rem;
+        font-weight: bold;
+        text-transform: uppercase;
+    }

@@ -1,0 +1,116 @@
+.lobby-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: radial-gradient(circle at center, #1a2a6c, #b21f1f, #fdbb2d);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    font-family: 'Inter', sans-serif;
+    color: white;
+}
+
+.lobby-panel {
+    width: 90%;
+    max-width: 500px;
+}
+
+.room-code-display {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    cursor: pointer;
+    transition: background 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.room-code-display:hover {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.code {
+    font-size: 2.5rem;
+    letter-spacing: 5px;
+    color: #ffd700;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+.copy-hint {
+    font-size: 0.8rem;
+    opacity: 0.7;
+}
+
+.players-list {
+    margin-bottom: 30px;
+}
+
+.players-list h3 {
+    margin-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 5px;
+}
+
+.players-list ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.player-item {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 10px;
+    border-radius: 8px;
+    gap: 15px;
+}
+
+.player-item.empty {
+    opacity: 0.5;
+    border: 1px dashed rgba(255, 255, 255, 0.3);
+    background: transparent;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.empty-avatar {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.host-badge {
+    margin-left: auto;
+    font-size: 1.2rem;
+}
+
+.start-btn {
+    background: linear-gradient(45deg, #11998e, #38ef7d);
+    color: white;
+}
+
+.start-btn:disabled {
+    background: gray;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.waiting-message {
+    font-style: italic;
+    opacity: 0.8;
+    margin-top: 20px;
+}
