@@ -9,7 +9,8 @@ export function mountStatic(app: express.Express) {
     if (fs.existsSync(clientDist)) {
         app.use(express.static(clientDist));
 
-        app.get('*', (req, res, next) => {
+        // Use Regex for catch-all to avoid Express 5 path-to-regexp string issues
+        app.get(/^.*$/, (req, res, next) => {
             if (req.url.startsWith('/socket.io/')) {
                 return next();
             }
